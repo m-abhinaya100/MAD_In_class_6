@@ -1,0 +1,57 @@
+{\rtf1\ansi\deff0
+{\fonttbl {\f0 Times New Roman;}}
+\f0\fs24
+
+\b In-Class Activity 6: Rocket Launch Controller\b0
+\par
+\b Critical Thinking Questions - Answers\b0
+\par
+\par
+
+\b Question 1 (2 pts)\b0
+\par
+You started at 0, pressed Ignite 7 times, moved the slider to 52, then pressed Decrement twice. What exact value and color status did your app show at each step?
+\par
+\par
+
+Step 1 - Start: Value \b 0\b0, Color \b Red\b0 (counter is exactly 0).
+\par
+Step 2 - After pressing Ignite 7 times: Value \b 7\b0, Color \b Orange\b0 (value is between 1 and 50).
+\par
+Step 3 - After moving slider to 52: Value \b 52\b0, Color \b Green\b0 (value is above 50).
+\par
+Step 4 - After pressing Decrement twice: Value \b 50\b0, Color \b Orange\b0 (value is between 1 and 50 again).
+\par
+\par
+
+So the sequence observed was: 0 (red) -> 7 (orange) -> 52 (green) -> 50 (orange).
+\par
+\par
+
+\b Question 2 (2 pts)\b0
+\par
+Describe exactly what happened in your app when you attempted to go below 0 and above 100. What logic in your code prevented invalid values?
+\par
+\par
+
+\b Going below 0:\b0 When the counter was 0, the Decrement button was disabled (grayed out) and tapping it did nothing. In code, two things enforce this: (1) The Decrement button's onPressed is set to null when _counter == 0, so the button is disabled. (2) Inside _decrement(), the update only runs when _counter > 0: if (_counter > 0) _counter--. So the value never goes below 0.
+\par
+\par
+
+\b Going above 100:\b0 When the counter was 100, the Ignite button was disabled and did nothing. The slider could not be dragged past 100 because its max is 100 and the value is clamped. In code: the slider uses value: _counter.clamp(0, _maxLaunchValue) and in onChanged we set _counter = value.round().clamp(0, _maxLaunchValue). In _increment(), we only add one when _counter < _maxLaunchValue. So the value never exceeds 100.
+\par
+\par
+
+\b Question 3 (2 pts)\b0
+\par
+At what exact action did your app switch from numeric display to "LIFTOFF!"? Explain how your condition check works and why it triggers at that point.
+\par
+\par
+
+\b Exact action:\b0 The app switched from showing the number to "LIFTOFF!" the moment the counter reached 100. That happens when you press Ignite when the value is 99 (so it becomes 100), or when you drag the slider so the value becomes 100.
+\par
+\par
+
+\b How the condition works:\b0 In the build method we have: final isLiftoff = _counter >= _maxLaunchValue (where _maxLaunchValue is 100). The displayed text is: isLiftoff ? 'LIFTOFF!' : '$_counter'. So whenever _counter is greater than or equal to 100, isLiftoff is true and the UI shows "LIFTOFF!" instead of the number. It triggers at that point because the condition checks whether the counter has reached the maximum launch value (100), which is exactly when we want to show liftoff.
+\par
+}
